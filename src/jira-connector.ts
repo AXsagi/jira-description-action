@@ -18,16 +18,17 @@ export class JiraConnector {
 
     const { JIRA_TOKEN, JIRA_BASE_URL, USE_SCOPED_TOKEN } = getInputs();
 
+    const encodedToken = Buffer.from(JIRA_TOKEN).toString('base64');
+
     if (USE_SCOPED_TOKEN) {
       const cloudId = await this.resolveCloudId(JIRA_BASE_URL);
       console.log('Using scoped API token via Atlassian API gateway');
       this.client = axios.create({
         baseURL: `https://api.atlassian.com/ex/jira/${cloudId}/rest/api/3`,
         timeout: 2000,
-        headers: { Authorization: `Bearer ${JIRA_TOKEN}` },
+        headers: { Authorization: `Basic ${encodedToken}` },
       });
     } else {
-      const encodedToken = Buffer.from(JIRA_TOKEN).toString('base64');
       this.client = axios.create({
         baseURL: `${JIRA_BASE_URL}/rest/api/3`,
         timeout: 2000,

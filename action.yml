@@ -6,13 +6,13 @@ inputs:
     description: 'Token used to update PR description and add labels. Can be passed in using {{ secrets.GITHUB_TOKEN }}'
     required: true
   jira-token:
-    description: 'API Token used to access the JIRA REST API. For classic tokens use format: <jira username>:<jira token>. For scoped tokens, provide just the scoped API token value. Scoped tokens need the read:jira-work scope.'
+    description: 'API Token used to access the JIRA REST API. Format: <jira username>:<jira token>. For scoped tokens, the token needs the read:jira-work scope.'
     required: true
   jira-base-url:
     description: 'The subdomain of JIRA cloud that you use to access it. Ex: "https://your-domain.atlassian.net"'
     required: true
   use-scoped-token:
-    description: 'Set to true to use Atlassian scoped API token auth (Bearer via api.atlassian.com gateway). The Cloud ID is resolved automatically from jira-base-url.'
+    description: 'Set to true to use Atlassian scoped API tokens via the api.atlassian.com gateway. The Cloud ID is resolved automatically from jira-base-url. Token format remains <jira username>:<scoped api token>.'
     required: false
     default: 'false'
   use:
