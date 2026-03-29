@@ -95,6 +95,7 @@ export interface IActionInputs {
   JIRA_TOKEN: string;
   WHAT_TO_USE: ESource;
   JIRA_BASE_URL: string;
+  USE_SCOPED_TOKEN: boolean;
   GITHUB_TOKEN: string;
   BRANCH_IGNORE_PATTERN: string;
   JIRA_PROJECT_KEY: string;
